@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blom-inkling"
+version = "0.1.0"
+description = "Standalone multimodal Inkling 2 Mini (inkling2_loop + inkling2_vision) architecture for research and from-scratch training"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.6.0",
+    "torchvision>=0.21.0",
+    "transformers>=5.24.0",
+    "huggingface-hub>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
