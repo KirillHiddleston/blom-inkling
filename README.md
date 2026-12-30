@@ -12,7 +12,29 @@
 - `src/blom_inkling/modeling_inkling2_vision.py` — vision-энкодер `Inkling2VisionModel` с 2D axial RoPE, патч-эмбеддингами и 2x2 merger-проектором.
 - `src/blom_inkling/image_processing_inkling2.py` — препроцессор изображений `Inkling2ImageProcessor`.
 - `src/blom_inkling/processing_inkling2.py` — мультимодальный процессор `Inkling2Processor`.
+- `src/blom_inkling/presets.py` — фабрики конфигураций (`0.1b`, `2b`, `2b_compact`, `2b_full`).
 - `tests/test_smoke_multimodal.py` — смоук-тесты инициализации с нуля, forward/backward проходов для текстовой и мультимодальной моделей и препроцессинга изображений.
+- `tests/test_presets.py` — unit-тесты фабрик конфигураций `0.1b` и `2b`.
+
+## Пресеты конфигураций
+
+```python
+from blom_inkling import (
+    Inkling2LoopForConditionalGeneration,
+    build_inkling2_loop_0_1b_config,
+    build_inkling2_loop_2b_config,
+    build_preset_config,
+)
+
+# Смоук-тест и отладка (~100.9M параметров)
+cfg_01b = build_inkling2_loop_0_1b_config()
+
+# Основной пресет ~2.1B (compact ViT 95M или full ViT 302M)
+cfg_2b_compact = build_inkling2_loop_2b_config(vision_preset="compact")
+cfg_2b_full = build_preset_config("2b_full")
+
+model = Inkling2LoopForConditionalGeneration(cfg_01b)
+```
 
 ## Установка и проверка
 
